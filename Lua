@@ -1,0 +1,119 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "CuteLoadingScreen"
+gui.ResetOnSpawn = false
+gui.Parent = PlayerGui
+
+-- Main Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.8, 0, 0.6, 0)
+frame.Position = UDim2.new(0.1, 0, 0.2, 0)
+frame.BackgroundColor3 = Color3.fromRGB(10, 10, 25)
+frame.BorderSizePixel = 0
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 20)
+corner.Parent = frame
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(255, 105, 180)
+stroke.Thickness = 3
+stroke.Parent = frame
+
+-- Cute Girl Avatar
+local avatar = Instance.new("ImageLabel")
+avatar.Size = UDim2.new(0, 150, 0, 150)
+avatar.Position = UDim2.new(0.5, -75, 0.08, 0)
+avatar.BackgroundTransparency = 1
+avatar.Image = "rbxassetid://7074764" -- replace with your own cute girl image
+avatar.Parent = frame
+
+local avatarCorner = Instance.new("UICorner")
+avatarCorner.CornerRadius = UDim.new(1,0)
+avatarCorner.Parent = avatar
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,50)
+title.Position = UDim2.new(0,0,0.42,0)
+title.BackgroundTransparency = 1
+title.Text = "PLEASE WAIT UNTIL LOADING COMPLETES"
+title.Font = Enum.Font.GothamBlack
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 170, 255)
+title.Parent = frame
+
+-- Status
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1,0,0,40)
+status.Position = UDim2.new(0,0,0.58,0)
+status.BackgroundTransparency = 1
+status.Text = "Preparing game assets..."
+status.Font = Enum.Font.Gotham
+status.TextScaled = true
+status.TextColor3 = Color3.fromRGB(220,220,220)
+status.Parent = frame
+
+-- Progress Bar Background
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.8,0,0,18)
+barBG.Position = UDim2.new(0.1,0,0.72,0)
+barBG.BackgroundColor3 = Color3.fromRGB(40,40,60)
+barBG.BorderSizePixel = 0
+barBG.Parent = frame
+
+local bgCorner = Instance.new("UICorner")
+bgCorner.CornerRadius = UDim.new(1,0)
+bgCorner.Parent = barBG
+
+-- Progress Fill
+local fill = Instance.new("Frame")
+fill.Size = UDim2.new(0,0,1,0)
+fill.BackgroundColor3 = Color3.fromRGB(255,105,180)
+fill.BorderSizePixel = 0
+fill.Parent = barBG
+
+local fillCorner = Instance.new("UICorner")
+fillCorner.CornerRadius = UDim.new(1,0)
+fillCorner.Parent = fill
+
+-- Percentage
+local percent = Instance.new("TextLabel")
+percent.Size = UDim2.new(1,0,0,50)
+percent.Position = UDim2.new(0,0,0.78,0)
+percent.BackgroundTransparency = 1
+percent.Text = "0%"
+percent.Font = Enum.Font.GothamBlack
+percent.TextScaled = true
+percent.TextColor3 = Color3.fromRGB(255,105,180)
+percent.Parent = frame
+
+-- Loading (10 minutes)
+local totalTime = 600 -- 10 minutes
+
+for i = 0, 100 do
+	percent.Text = i .. "%"
+	fill:TweenSize(
+		UDim2.new(i/100,0,1,0),
+		Enum.EasingDirection.Out,
+		Enum.EasingStyle.Linear,
+		totalTime/100,
+		true
+	)
+
+	wait(totalTime/100)
+end
+
+percent.Text = "100%"
+status.Text = "Loading Complete!"
+
+wait(1)
+
+gui:Destroy()
